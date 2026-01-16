@@ -1,0 +1,35 @@
+# config/llm_providers.yaml
+strategy: hybrid
+
+tiers:
+  fast:
+    provider: anthropic
+    model: claude-3-5-haiku-20241022
+    use_for:
+      - quick_classification
+      - simple_mutations
+      - chat_responses
+
+  standard:
+    provider: anthropic
+    model: claude-sonnet-4-20250514
+    use_for:
+      - invariant_generation
+      - semantic_analysis
+      - hypothesis_formation
+
+  deep:
+    provider: anthropic
+    model: claude-opus-4-20250514
+    use_for:
+      - complex_chaining
+      - novel_vulnerability_analysis
+      - human_escalation_review
+
+  local:
+    provider: ollama
+    model: llama3.1:70b
+    use_for:
+      - offline_mode
+      - privacy_sensitive_targets
+      - development

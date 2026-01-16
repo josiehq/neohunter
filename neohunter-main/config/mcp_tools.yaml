@@ -1,0 +1,46 @@
+# MCP Tools Registry
+tools:
+  browser_use:
+    name: "browser"
+    type: "http"
+    server_url: "http://localhost:3000"
+    capabilities:
+      - "browser_control"
+      - "web_scraping"
+    commands:
+      navigate:
+        timeout: 30
+      click:
+        timeout: 10
+      fill:
+        timeout: 10
+      screenshot:
+        timeout: 15
+
+  ghidra_mcp:
+    name: "ghidra"
+    type: "http"
+    server_url: "http://localhost:9000"
+    capabilities:
+      - "binary_analysis"
+      - "decompilation"
+    commands:
+      analyze_binary:
+        timeout: 300
+      list_functions:
+        timeout: 60
+      decompile:
+        timeout: 120
+
+  burp_suite:
+    name: "burp"
+    type: "http"
+    server_url: "http://localhost:8080"
+    capabilities:
+      - "http_testing"
+      - "request_manipulation"
+    commands:
+      repeater_send:
+        timeout: 30
+      scanner_run:
+        timeout: 300

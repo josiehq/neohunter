@@ -1,0 +1,226 @@
+neohunter/
+├── artifacts/                  # [PERSISTENCE] Session storage (JSON/SLO records)
+│   └── .keep
+│
+├── cmd/                        # [ENTRY] Binary entry points
+│   └── neohunter/
+│       └── main.go             # The Orchestrator Bootloader
+│
+├── config/                     # [CONTROL] All configuration maps
+│   ├── agents.yaml             # MetaGPT Role Definitions
+│   ├── job_platforms.yaml      # JobHunter targets
+│   ├── llm_providers.yaml      # API Keys & Models
+│   └── mcp_tools.yaml          # Tool Paths (Burp/Ghidra)
+│
+├── cognitive/                  # [THE BRAIN] Python/MetaGPT Layer (WAS: python/)
+│   ├── __init__.py
+│   ├── agents/                 # Role Implementations (Roark, Recon, etc.)
+│   ├── bridge/                 # Stdin/Stdout IPC logic
+│   ├── core/                   # [NEW] Shared logic (SLO, Safety Contract)
+│   └── schemas/                # [NEW] Pydantic models for the SLO
+│
+├── docs/                       # [KNOWLEDGE] Consolidated documentation
+│   ├── blueprints/             # (WAS: Readme_context_notes)
+│   │   ├── gui_spec.md
+│   │   ├── recon_notes.txt
+│   │   └── product_reqs.yaml
+│   └── api/                    # Swagger/OpenAPI docs
+│
+├── internal/                   # [THE SPINE] Go Kinetic Layer
+│   ├── agents/                 # Kinetic Agents (JobHunter subprocess)
+│   ├── api/                    # HTTP Server logic
+│   ├── core/                   # Orchestrator, Session, SafetyGuardian
+│   ├── llm/                    # LLM Provider Abstractions
+│   ├── mcp/                    # MCP Client Implementations
+│   └── storage/                # Artifact persistence logic
+│
+├── interface/                  # [THE FACE] The GUI (WAS: web/)
+│   ├── .streamlit/             # Server config
+│   ├── assets/                 # Avatars, Sounds, Icons
+│   ├── components/             # UI Widgets (HUD, Sidebar, Peripherals)
+│   ├── core/                   # Frontend Logic (State, Theme, API)
+│   ├── modules/                # Custom React Components (Terminal/Canvas)
+│   ├── styles/                 # CSS Themes (Roark/Josie)
+│   ├── main.py                 # [RENAMED] Entry point (was streamlit_app.py)
+│   └── requirements.txt        # GUI-specific deps
+│
+├── scripts/                    # [OPS] Setup and Run
+│   ├── setup.sh
+│   ├── run_dev.sh
+│   └── run_prod.sh
+│
+├── go.mod                      # Go Module definition
+├── go.sum
+└── Makefile                    # Unified build commands
+
+cognitive/
+├── __init__.py
+├── agents/                       # [ROLES] The distinct personas in the Ring Topology
+│   ├── __init__.py
+│   ├── base.py                   # The `CognitiveRole` superclass (Safety checks)
+│   ├── recon.py                  # ReconCartographer (Surface Enumeration)
+│   ├── modeling.py               # BoundaryMapper & AssumptionMiner
+│   ├── logic.py                  # InvariantGenerator (The Logic Core)
+│   ├── violation.py              # ProtocolMutator (The Attacker)
+│   └── analysis.py               # ResponseSemanticsAnalyzer
+│
+├── bridge/                       # [COMMUNICATION] The Stdin/Stdout pipes
+│   ├── __init__.py
+│   ├── ipc_client.py             # Reads from Go, writes to Go
+│   └── serializer.py             # Enforces JSON strictness
+│
+├── core/                         # [SHARED LOGIC] Pure logic utilities
+│   ├── __init__.py
+│   ├── memory.py                 # Short-term context window management
+│   └── prompts.py                # System prompts for Roark/Josie modes
+│
+└── schemas/                      # [CONTRACTS] Pydantic models
+    ├── __init__.py
+    ├── slo.py                    # The Standardized Logic Object definition
+    └── artifacts.py              # Schemas for Vulnerabilities, Assets, etc.
+
+internal/
+├── agents/                       # [KINETIC AGENTS] Long-running subprocesses
+│   └── jobhunter/
+│       ├── scraper.go            # The Go-Rod/Playwright logic
+│       ├── parser.go             # Platform-specific HTML parsing (H1, Bugcrowd)
+│       └── manager.go            # The "Hunter's Pulse" controller
+│
+├── api/                          # [SERVER] The HTTP/WebSocket Gateway
+│   ├── server.go                 # Main router
+│   ├── handlers/                 # Endpoint logic (Chat, Workflow, Stats)
+│   └── middleware/               # CORS, Auth, Rate Limiting
+│
+├── core/                         # [NERVOUS SYSTEM]
+│   ├── orchestrator.go           # The Master Controller
+│   ├── safety/
+│   │   ├── guardian.go           # Scope enforcement logic
+│   │   └── killswitch.go         # STOP_AND_ESCALATE handler
+│   └── session/
+│       └── manager.go            # State tracking
+│
+├── llm/                          # [DRIVERS] AI Provider Abstractions
+│   ├── manager.go                # Routing logic (Budget vs. Performance tiers)
+│   ├── anthropic.go
+│   ├── openai.go
+│   └── ollama.go
+│
+├── mcp/                          # [HANDS] Tool Interfaces
+│   ├── client.go                 # The generic MCP client
+│   └── tools/                    # Specific wrappers
+│       ├── burp.go
+│       ├── ghidra.go
+│       └── nuclei.go
+│
+└── storage/                      # [MEMORY] Persistence
+    ├── artifact_store.go         # JSON/Postgres logic
+    └── types.go
+
+interface/
+├── .streamlit/
+│   └── config.toml               # Server settings
+│
+├── assets/                       # [MEDIA]
+│   ├── avatars/                  # Roark/Josie sprites
+│   ├── icons/                    # Tool SVGs
+│   └── sounds/                   # Lofi & Alert mp3s
+│
+├── components/                   # [WIDGETS] Reusable UI Blocks
+│   ├── hud/
+│   │   ├── header.py             # Top bar (Scope, Resources)
+│   │   └── timer.py              # Pomodoro logic
+│   ├── sidebar/
+│   │   ├── tool_rack.py          # MCP Status & XP Bars
+│   │   └── file_browser.py
+│   ├── peripherals/
+│   │   └── browser_pulse.py      # The "Hunter's Pulse" visualizer
+│   ├── workspace/                # The Center Stage
+│   │   ├── canvas.py             # The SLO Logic Tree wrapper
+│   │   ├── terminal.py           # The Xterm.js wrapper
+│   │   └── inbox.py              # The Gamified Bounty List
+│   └── dialogue/
+│       ├── copilot.py            # Overlay Chat
+│       └── blank_chat.py         # Tab D (Distraction-free)
+│
+├── core/                         # [FRONTEND LOGIC]
+│   ├── api.py                    # Bridge to Go Backend
+│   ├── state.py                  # Session State management
+│   ├── theme.py                  # CSS Injection Engine (Roark/Josie)
+│   └── gamification.py           # XP/Badge calculation logic
+│
+├── modules/                      # [CUSTOM REACT] Compiled Components
+│   ├── slo_canvas/               # The "Turn-Based Logic Tree" code
+│   └── xterm_terminal/           # The "Fresh Shell" code
+│
+├── styles/                       # [SKINS]
+│   ├── base.css                  # Layout grid
+│   ├── roark.css                 # The Blueprint theme
+│   └── josie.css                 # The Cyber-Kinetic theme
+│
+├── main.py                       # [ENTRY] The Streamlit Bootloader
+└── requirements.txt
+
+= SPEC-003: The Fountainhead Interface (Neohunter GUI)
+:version: 1.0
+:status: BLUEPRINT
+:author: Howard Roark
+
+== Vision
+The interface is not a wrapper; it is the skin of the machine. It must facilitate "Flow State"—the point where the tool dissolves and only the intent remains. It combines the density of an IDE (Ghidra/VS Code) with the gamified clarity of a high-end RPG quest log, wrapped in a futuristic, "cyber-kinetic" aesthetic.
+
+== Core Philosophy
+1.  **Density without Clutter**: Information is layered. Global state (Scope, Tokens, Health) is always visible but never intrusive.
+2.  **Kinetic Feedback**: Every action—starting a scan, switching a mode—must have a subtle, satisfying animation. The user must *feel* the machine engage.
+3.  **The Cockpit Metaphor**: The user sits in the center. Tools (MCP) are on the left. Data (Bounties) is on the right. The Brain (Chat/Terminal) is in the center.
+
+== Component Architecture
+
+=== 1. The HUD (Heads-Up Display)
+* **Location**: Fixed Top Bar.
+* **Elements**:
+    * **Scope Guardian Indicator**: A pulsating shield icon. Green = Safe/In-Scope. Red = Danger/Blocking.
+    * **Cognitive Mode Selector**: A dropdown/dial to shift the AI's thinking (e.g., *Reconnaissance* -> *Mutation*).
+    * **Persona Toggle**: A "Sprite" avatar (Roark/Josie) that shifts the UI theme and interaction style.
+    * **Pomodoro Chronometer**: A subtle countdown timer (30m/1h/2h) with a lo-fi synth chime upon completion.
+    * **Resource Monitor**: Real-time Go-routine count, Memory usage, and Token burn rate.
+
+=== 2. The Mission Control (Left Sidebar - "The Toolbelt")
+* **Philosophy**: "Tools at hand."
+* **Structure**: Vertical icon stack, expandable on hover.
+* **Widgets**:
+    * **Bounty Inbox**: The entry point. A gamified list of targets/tasks.
+    * **MCP Rack**: Visual status of connected tools (Burp, Ghidra, Nuclei). Green lights for active connections.
+    * **File Browser**: Integrated view of the `artifacts/` directory.
+
+=== 3. The Synapse (Center Stage - "The Workspace")
+* **Tab System**:
+    * **Tab A: The Quest Log (Inbox)**:
+        * RPG-style "Quest Cards" for Bounties.
+        * Progress bars for active scans (Recon -> Analysis -> Exploit).
+        * "Accept/Reject" buttons for AI proposals.
+    * **Tab B: The Terminal (The Shell)**:
+        * A real, embedded xterm.js window connected to the host Linux shell.
+        * Not a toy. Full ZSH/Bash capabilities.
+    * **Tab C: The Canvas (Visualizer)**:
+        * Node-graph visualization of the target architecture (Asset maps).
+
+=== 4. The Dialogue (Right/Overlay - "The Co-Pilot")
+* **State**: Collapsible "Paperclip" style widget, but modernized (Floating Glass Panel).
+* **Behavior**:
+    * **Reactive**: Pops up with *context-aware* suggestions based on the active Cognitive Mode.
+    * **Chat**: Full LLM chat interface for "Rubber Ducking" with Roark/Josie.
+    * **Tutorials**: If "Novice Mode" is active, overlay guided steps on the UI.
+
+== Interaction Design (The "Game Feel")
+
+* **Mode Switching**: Changing from "Recon" to "Exploit" causes a UI shift—colors darken, the "Shield" icon pulses faster. The user feels the stakes rise.
+* **Success States**: Finding a vulnerability triggers a specific, dopamine-inducing sound/animation (e.g., a "lock picking" click).
+* **Fail States**: Errors are not red text boxes; they are "System Alerts" in the HUD, providing actionable remediation.
+
+== Technology Stack (The Material)
+
+* **Framework**: React (for the Fountainhead standard) or Streamlit with heavy Custom Components (React wrapped in Python).
+* **State Management**: Zustand (if React) or SessionState (if Streamlit).
+* **Styling**: Tailwind CSS (Utility-first, uncompromising control).
+* **Terminal**: Xterm.js (Industry standard).
+* **Graphing**: React Flow or Cytoscape.js.

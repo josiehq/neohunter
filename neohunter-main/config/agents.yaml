@@ -1,0 +1,25 @@
+# Agent Configurations
+agents:
+  recon_agent:
+    enabled: true
+    timeout: 120
+    max_retries: 3
+    cognitive_mode: "SURFACE_ENUMERATION"
+
+  analysis_agent:
+    enabled: true
+    timeout: 180
+    max_retries: 2
+    cognitive_mode: "ASSUMPTION_EXTRACTION"
+
+  mutation_agent:
+    enabled: true
+    timeout: 300
+    max_retries: 2
+    cognitive_mode: "TRANSITION_ABUSE"
+
+  jobhunter_agent:
+    enabled: false # Controlled by main config
+    timeout: 300
+    check_interval: 7200 # 2 hours
+    max_applications_per_run: 5

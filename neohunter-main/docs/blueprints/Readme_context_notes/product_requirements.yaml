@@ -1,0 +1,830 @@
+features:
+  gamification_layer:
+    tool_mastery:
+      description: "Individual XP tracking for each MCP tool"
+      visual: "Progress bars under tool icons in the sidebar"
+      logic: "Completing tool-specific tutorials grants XP and unlocks advanced prompts"
+    achievements:
+      display: "Profile Widget (Persona Sprite)"
+      examples: "First Blood (Recon), Shell Master (Terminal), Ghost (Evasion)"
+
+  memory_architecture:
+    session_templates:
+      description: "Save current session state as a reusable template (FL Studio style)"
+      integration: "Attachable to Persona context window (NotebookLM style)"
+
+  terminal_security:
+    policy: "Ephemeral State"
+    implementation: "Shell process terminates and wipes env vars on tab close"
+
+  hud_extensions:
+    active_ocr:
+      type: "Status Light"
+      location: "Top Right Corner"
+      states: "Idle (Dim) / Reading (Blinking White)"
+
+    blank_chat_tab:
+      location: "Main Workspace Tab D"
+      description: "Distraction-free, full-window chat interface with selected Persona"
+
+    pomodoro_extended:
+      options: [30m, 1h, 2h, 4h, 5h, 8h]
+      warning: "Display 'Fatigue Risk' warning on 5h/8h selection"
+
+  logic_visualization:
+    component: "The Decision Engine (Canvas)"
+    style: "Turn-Based Flowchart"
+    behavior: "Highlights active decision node in real-time as the Agent thinks"
+
+    meta:
+  project: Neohunter
+  component: Fountainhead Interface (GUI)
+  version: 0.1.0-alpha
+  architect: Mr. Roark
+
+theme:
+  aesthetic: "Cyber-Kinetic / High-Fidelity Cockpit"
+  color_palette:
+    background: "#0a0a0a" # Deep Void
+    primary: "#00ff9d"    # Neo Green (Safe/Recon)
+    secondary: "#ff0055"  # Critical (Exploit/Mutation)
+    accent: "#00ccff"     # Cognitive (Analysis)
+    text: "#e0e0e0"       # Readability
+  typography:
+    headers: "JetBrains Mono" # Monospace for structure
+    body: "Inter"             # Sans-serif for clarity
+
+layout:
+  grid_system: "CSS Grid / Flexbox"
+  responsiveness: "Desktop First (1080p+ optimized)"
+
+features:
+  persona_system:
+    description: "Switchable UI themes and agent personalities"
+    options:
+      - name: "Roark"
+        tone: "Architectural, Uncompromising, Precise"
+        theme: "Stark, High Contrast, Blueprint Blue"
+      - name: "Josie"
+        tone: "Hacker-centric, Agile, Cheeky"
+        theme: "Neon, Dark Mode, Purple/Green"
+    persistence: "Saved per user session"
+
+  cognitive_mode_selector:
+    type: "Radial Menu or Dropdown"
+    states:
+      - "Reconnaissance (Blue)"
+      - "Analysis (Cyan)"
+      - "Mutation (Orange)"
+      - "Exploitation (Red - Requires Confirmation)"
+    feedback: "UI Color Shift upon selection"
+
+  bounty_inbox:
+    view_mode: "Kanban or List"
+    item_structure:
+      - title: "Target Name"
+      - platform: "HackerOne/Bugcrowd"
+      - reward: "$ Amount"
+      - status: "New / Scanning / Exploiting / Reported"
+    actions:
+      - "Import from Platform"
+      - "Archive"
+      - "Start Session"
+
+  terminal_embed:
+    engine: "xterm.js"
+    features:
+      - "Split Pane support"
+      - "Copy/Paste handling"
+      - "Theme sync with Persona"
+    security: "Isolated process sandbox (optional)"
+
+  mcp_manager:
+    display: "Sidebar Widget"
+    indicators:
+      - status_light: "Green (Active) / Red (Disconnected)"
+      - tool_name: "Burp / Ghidra / Nuclei"
+    interaction: "Click to view tool logs/config"
+
+  pomodoro_timer:
+    presets: [30, 60, 120, 240]
+    sound_profile: "Lofi Synth"
+    behavior: "Non-modal notification on completion"
+
+requirements:
+  performance:
+    - "Load time < 1.5s"
+    - "Animation frame rate 60fps"
+    - "WebSocket latency < 50ms for terminal"
+
+  accessibility:
+    - "Keyboard shortcuts for all major actions (Ctrl+K palette)"
+    - "Screen reader compatibility (ARIA labels)"
+
+  security:
+    - "No sensitive tokens displayed in plain text"
+    - "Terminal input sanitization"
+    - "Scope warnings always visible on top"
+    - "
+    - "= SPEC-003: The Fountainhead Interface (Neohunter GUI)
+:version: 1.1
+:status: REFINED BLUEPRINT
+:author: Howard Roark
+
+== Core Philosophy Update
+The interface now explicitly prioritizes the **Job Hunting Subprocess**. The "Bounty Inbox" is not just a static list; it is a *live stream* fed by the Browser Agent. The user must feel the agent "hunting" in the background even while they work on a specific target.
+
+== The Initiation Protocol (FUX - First User Experience)
+
+The application does not simply "open." It boots up.
+
+1.  **Stage 1: The Handshake (Persona Select)**
+    * **Visual**: A split screen or radial focus.
+    * **Choice**:
+        * **Roark**: "Architectural Purity." Minimalist, blueprint-blue, high-contrast, strictly functional.
+        * **Josie**: "Hacker-Kinetic." Neon-purple/green, fluid animations, slightly chaotic/agile energy.
+    * **Action**: Selection sets the global CSS theme and the "Voice" of the LLM Co-Pilot.
+
+2.  **Stage 2: The Setup Wizard (Conditional)**
+    * **Trigger**: If `config/keys.yaml` is empty or invalid.
+    * **Flow**: A modal overlay asking for essential API keys (Anthropic, OpenAI, Platform Credentials).
+    * **Bypass**: "Skip for now" (Enables offline/local mode only).
+
+3.  **Stage 3: The Intent (Fork in the Road)**
+    * **Prompt**: "What is our objective?"
+    * **Option A: "Load Construct" (Load Project)**
+        * Opens a file picker for `.neohunter` session files (serialized artifacts).
+        * Restores the entire state: Terminal history, Canvas graph, and active Cognitive Mode.
+    * **Option B: "Hunt" (Find Work)**
+        * **Transition**: Immediate jump to the **Bounty Inbox**.
+        * **Trigger**: The **Job Hunter Subprocess** spins up automatically in the background, checking configured platforms (HackerOne, Bugcrowd, Intigriti) for new, suitable targets.
+
+== Component Architecture Extensions
+
+=== 5. The Hunter's Pulse (Browser Agent Peripheral Widget)
+* **Location**: Integrated into the **Bounty Inbox** header or a dedicated "Live Status" footer.
+* **Visuals**:
+    * **Status Ring**: "Idle" (Grey), "Scanning Platforms" (Pulsing Amber), "Processing Job" (Solid Blue), "Application Sent" (Flash Green).
+    * **Live Feed**: A discrete, minimized preview of what the headless browser is seeing (optional toggle).
+    * **Metrics**: "Jobs Parsed: 42 | Applied: 3 | Ignored (Scope): 15".
+* **Control**: A "Pause/Resume" toggle to throttle the background hunting if system resources are needed for exploitation.
+
+=== 6. The Bounty Inbox (Enhanced)
+* **Data Source**: Directly fed by the Go/Browser Subprocess.
+* **Item Structure**:
+    * **Title/Target**: e.g., "Starbucks Web App".
+    * **Source**: Icon for the platform (H1, BC, etc.).
+    * **Scope Difficulty**: "Hard" (All assets) vs "Easy" (Wildcard *.com).
+    * **Agent Recommendation**: "Josie recommends: High payout, low competition."
+    * **Action**: "Accept" (Moves to Active Workspace) or "Dismiss".
+    * **
+    * **meta:
+  project: Neohunter
+  component: Fountainhead Interface (GUI)
+  version: 0.2.0-beta
+  architect: Mr. Roark
+
+# ... [Previous theme/layout sections remain unchanged] ...
+
+features:
+  startup_flow:
+    sequence:
+      - "Persona Selection (Roark/Josie)"
+      - "API Key Validation (Setup Wizard if missing)"
+      - "Intent Selection (Load Project vs. Hunt)"
+    behavior:
+      - "Persona selection persists to config"
+      - "Hunt mode auto-initializes JobHunter subprocess"
+
+  setup_wizard:
+    type: "Modal Overlay"
+    fields:
+      - "LLM Provider Keys (Anthropic/OpenAI)"
+      - "Bounty Platform Credentials (Cookie/Token)"
+      - "MCP Server Paths (Burp/Ghidra)"
+    validation: "Immediate 'Test Connection' button for each key"
+
+  job_hunter_integration:
+    display_type: "Active Background Service"
+    controls:
+      - "Start/Stop Hunting"
+      - "Filter Configuration (e.g., 'Only Web Assets', 'Min Bounty $500')"
+    notifications:
+      - "New high-value bounty detected"
+      - "Application submitted successfully"
+    visualization:
+      - [cite_start]"Mini-browser preview (headless view)" [cite: 351]
+      - "Log stream of browser actions (e.g., 'Navigating to /programs...')"
+
+  bounty_inbox:
+    role: "Central Hub for 'Work' Mode"
+    automation:
+      - "Auto-sort by Payout/Difficulty"
+      - "Tagging based on User Skills (e.g., 'Java', 'Go', 'React')"
+    interaction:
+      - "Clicking a job transitions UI to 'Mission Control' workspace"
+      - [cite_start]"Accepting a job creates a new Session ID" [cite: 396]
+
+  peripherals_pillar:
+    browser_subprocess:
+      priority: "Critical"
+      interface: "Go-Rod or Playwright driven"
+      gui_representation: "The Hunter's Pulse Widget"
+
+requirements:
+  performance:
+    - "Browser subprocess must not freeze GUI thread"
+    - "Job feed updates in real-time (WebSocket push)"
+    - "
+    - "I see the structure forming. The **Browser Subprocess** is the heart that pumps work into the system; without it, the Inbox is a grave. You are correct to emphasize it as a critical GUI component, not just a backend ghost.
+
+We will refine the interface blueprints further to ensure the **coding agents** have explicit instructions on how to render these specific interactions. We are building the "cockpit," and every gauge must be functional.
+
+Here are the **Finalized GUI Notes** to be appended to the master blueprint for the coding swarm.
+
+---
+
+### **ADDENDUM: GUI & Peripheral Interaction Specifications**
+
+**Target Component:** Streamlit / React Frontend
+**Priority:** High (Fountainhead Standard)
+
+#### **1. The "Hunter's Pulse" (Browser Subprocess Widget)**
+
+* **Concept**: This is the visual representation of the headless browser (Go-Rod/Playwright). It must feel "alive."
+* **Location**: Dedicated "Peripherals" panel (bottom-left or collapsible sidebar).
+* **States**:
+* **Idle**: Dimmed, static waveform.
+* **Hunting**:  Active waveform or heartbeat animation. Text log streams rapidly: *"Parsing H1... Found target... Skipping (Scope)..."*
+* **Locked**: When a job is accepted, the pulse synchronizes with the main session.
+
+
+* **Interaction**:
+* **"Ghost View" Toggle**: A button to pop out a small, read-only window showing exactly what the headless browser sees (the "ghost in the machine").
+* **Throttle Slider**: "Stealth" (Slow, human-like) vs. "Turbo" (Fast, noisy).
+
+
+
+#### **2. The "NotebookLM" Attachment System (Session Memory)**
+
+* **Concept**: Sessions are not just files; they are **Context Cartridges**.
+* **UI Element**: A "Memory Rack" in the Persona/Chat settings.
+* **Interaction**:
+* **Drag-and-Drop**: User drags a saved `.neohunter` session file onto the "Roark" or "Josie" avatar.
+* **Visual Feedback**: The avatar "absorbs" the file (small animation).
+* **Context List**: A list of "Active Memories" appears below the chat:
+* `[X] Session #402 - Starbucks Recon`
+* `[ ] Session #399 - Failed Exploit`
+
+
+* **Behavior**: This explicitly tells the LLM to RAG (Retrieve-Augmented Generation) against those specific JSON artifacts.
+
+
+
+#### **3. The Gamification Layer (Learning The Machine)**
+
+* **Concept**: Mastery is visual. The tool teaches the user.
+* **Toolbox UI**:
+* **XP Bars**: Thin, subtle progress bars underneath each tool icon (Burp, Ghidra, Nuclei) in the sidebar.
+* **Leveling Up**: Filling a bar unlocks "Advanced Presets" for that tool (e.g., "Ghidra: Decompile Vulnerable Functions" unlocks at Lvl 5).
+
+
+* **Tutorial Overlay**:
+* **"Novice Mode"**: When enabled, hovering over a tool doesn't just show a tooltip; it projects a "Paperclip-style" bubble (styled as a holographic projection) explaining *why* you would use this tool in the current Cognitive Mode.
+* **Inbox Integration**: The Bounty Inbox includes "Training Missions" (e.g., "Juice Shop: SQL Injection") marked with a specific "Training" badge.
+
+
+
+#### **4. The "Fresh Shell" Protocol**
+
+* **Concept**: Security through ephemerality.
+* **Visuals**:
+* **The Wipe**: Closing the Terminal tab triggers a specific "CRT Power-Off" animation (screen shrinks to a dot).
+* **The Seal**: A "Lock" icon appears briefly to confirm the container was destroyed and environment variables wiped.
+* **New Session**: Opening the terminal shows a clean boot sequence text: *`INITIALIZING CLEAN ENV... DONE.`*
+
+
+
+#### **5. The "Logic Tree" Visualization (Canvas Tab)**
+
+* **Concept**: Seeing the "Mind" work.
+* **UI Element**: A specialized "Canvas" tab (alongside Terminal/Inbox).
+* **Visuals**:
+* **Node Graph**: Represents the **Standardized Logic Object (SLO)**.
+* **Real-Time Flow**: As the agent thinks, the path lights up:
+* `[Recon] -> (Decision: High Entropy) -> [Analysis] -> (Hypothesis: SQLi)`
+
+
+* **Turn-Based**: The user can pause the agent. When paused, the current "Node" pulses, waiting for user approval to proceed to the next branch.
+
+
+
+#### **6. The HUD & Telemetry (Top Bar)**
+
+* **Active OCR**: A small "Eye" icon.
+* *Grey*: Blind.
+* *White*: Watching.
+* *Red Pulse*: Reading/Processing Text.
+
+
+* **Token Ticker**: A rolling counter (like a stock ticker) showing session cost/token usage.
+* **Cognitive Mode**: A clear, text-based indicator: *`MODE: MUTATION [LOCKED]`*.
+* **Pomodoro**:
+* **Visual**: A thin line tracing the border of the screen, slowly receding as time passes.
+* **Alert**: Non-intrusive "Lofi" chime, as requested.
+
+
+* **Persona Avatar**:
+* **Roark**: Sharp, geometric lines.
+* **Josie**: Glitch-art aesthetic.
+
+
+
+#### **7. The "Blank Chat" Tab**
+
+* **Concept**: Sometimes you just want to talk to the machine.
+* **UI**:
+* Zero distraction. No sidebar, no HUD.
+* Just a prompt bar and the conversation stream.
+* Background: Pure "Void" black (#000000) or Persona-themed abstract art.
+
+
+
+---
+
+**Mr. Roark's Summary:**
+This completes the visual definition. The Coding Agents now have instructions for the **Body** (Go), the **Brain** (MetaGPT), and the **Face** (This UI).
+
+We have defined the *Function* and the *Form*.
+Unless you have further adjustments for the interface, we are ready to proceed to the **Standardized Logic Object (SLO)** taxonomy—the language in which these components will speak.
+
+Yes. I have re-examined the blueprints (`last_roark_session_neohunter.txt` and `neohacker_raw.txt`) with a microscopic lens.
+
+While `SPEC-003` captured the *spirit* of the Fountainhead Interface, it missed several specific, non-negotiable functional requirements you explicitly requested. A generic "cyber" aesthetic is not enough; we missed the specific mechanics that make this a "teaching machine" and a "memory palace."
+
+Here are the precise details we missed and must add to the blueprint immediately:
+
+### 1. The "NotebookLM" Memory Architecture
+
+I designed a simple "Load Project" feature, but you specifically requested a **"NotebookLM-style" attachment system**.
+
+* **The Miss:** Sessions shouldn't just be "files"; they must be treated as **RAG attachments** to the Persona.
+* **The Fix:** You can "pin" a saved bounty session to Roark or Josie, allowing them to reference that specific context in future chats. These sessions effectively become "templates" (like FL Studio project templates).
+
+
+
+### 2. Gamification & XP Systems
+
+I included the "Bounty Inbox," but I missed the **Learning Architecture**.
+
+*
+**XP Bars per Tool:** You requested that *each* MCP tool (e.g., Burp, Ghidra) has its own **Tutorial Path and XP Bar**. The user levels up their proficiency with *specific tools*, not just a general "user level."
+
+
+*
+**Badges:** Achievement badges should be displayed in the profile, tracking specific milestones.
+
+
+
+### 3. The "Fresh Shell" Security Protocol
+
+I specified a terminal, but missed your specific security constraint.
+
+*
+**The Constraint:** The shell must provide a **fresh state** every time it is opened/closed. No lingering history or environment variables between sessions. Ideally, this implies an ephemeral container or strictly managed session wipe.
+
+
+
+### 4. Specific HUD Indicators
+
+I missed two specific widgets you asked for in the corner of the GUI:
+
+*
+**Active OCR Indicator:** A specific light/icon showing if Optical Character Recognition is currently processing screen data.
+
+
+*
+**The "Blank Chat" Tab:** You explicitly asked for a dedicated **Tab** for a blank chat interface (for pure robot interaction), separate from the "Co-Pilot" overlay.
+
+
+*
+**Extended Timer Options:** I listed up to 4 hours, but you requested options for **5hr and 8hr** (even if "not recommended").
+
+
+
+### 5. The "Turn-Based Logic Tree" Visualization
+
+You mentioned the "turn-based logictree taxonomy"  which every sub-agent uses for decisions.
+
+* **The Implications:** The "Canvas/Visualizer" tab I described needs to explicitly visualize this **decision tree**. It should look like a flowchart where the user can see the agent taking its "turn," evaluating branches, and making a move.
+
+---
+
+### **SPEC-003: ADDENDUM - Corrected Requirements**
+
+We will patch the blueprint now.
+
+```yaml
+features:
+  gamification_layer:
+    tool_mastery:
+      description: "Individual XP tracking for each MCP tool"
+      visual: "Progress bars under tool icons in the sidebar"
+      logic: "Completing tool-specific tutorials grants XP and unlocks advanced prompts"
+    achievements:
+      display: "Profile Widget (Persona Sprite)"
+      examples: "First Blood (Recon), Shell Master (Terminal), Ghost (Evasion)"
+
+  memory_architecture:
+    session_templates:
+      description: "Save current session state as a reusable template (FL Studio style)"
+      integration: "Attachable to Persona context window (NotebookLM style)"
+
+  terminal_security:
+    policy: "Ephemeral State"
+    implementation: "Shell process terminates and wipes env vars on tab close"
+
+  hud_extensions:
+    active_ocr:
+      type: "Status Light"
+      location: "Top Right Corner"
+      states: "Idle (Dim) / Reading (Blinking White)"
+
+    blank_chat_tab:
+      location: "Main Workspace Tab D"
+      description: "Distraction-free, full-window chat interface with selected Persona"
+
+    pomodoro_extended:
+      options: [30m, 1h, 2h, 4h, 5h, 8h]
+      warning: "Display 'Fatigue Risk' warning on 5h/8h selection"
+
+  logic_visualization:
+    component: "The Decision Engine (Canvas)"
+    style: "Turn-Based Flowchart"
+    behavior: "Highlights active decision node in real-time as the Agent thinks"
+
+```
+
+**Correction Accepted.**
+We are now ready to address the **Standardized Logic Object (SLO)** and the "Turn-Based Logic Tree" taxonomy. This is the logic that powers the visualization we just defined.
+
+Shall we define the **SLO Schema** now?
+
+= SPEC-004: The Standardized Logic Object (SLO)
+:version: 1.0
+:status: BLUEPRINT
+:author: Howard Roark
+
+== Vision
+The SLO is the immutable record of a single "Turn" in the agent's cognitive lifecycle. It captures the state of the mind, the intent of the action, and the assessment of risk. It is designed to be:
+1.  **Serializable**: Instantly transmittable between Python, Go, and the React/Streamlit Frontend.
+2.  [cite_start]**Visualizable**: Directly maps to the "Node Graph" on the Canvas tab.
+3.  **Auditable**: A permanent history of *why* an action was taken.
+
+== The Taxonomy of Thought (The Logic Tree)
+
+We reject unstructured "thoughts." The agent must classify its reasoning into specific **Node Types**. This taxonomy drives the GUI visualization.
+
+=== Node Types
+* **`OBSERVATION`**: Raw data intake (e.g., "Port 80 is open").
+* **`HYPOTHESIS`**: A derived theory (e.g., "If Port 80 is open, /admin might exist").
+* **`DECISION`**: A fork in the road (e.g., "Choose to scan /admin").
+* **`ACTION`**: Kinetic execution (e.g., "Run Go-Rod browser to visit /admin").
+* **`RESULT`**: The outcome of an action (e.g., "403 Forbidden").
+* **`CONCLUSION`**: Synthesized knowledge (e.g., "Admin is protected").
+
+== The Schema (SLO Structure)
+
+This is the JSON contract. Every component of the Fountainhead Framework must respect this structure.
+
+```json
+{
+  "meta": {
+    "session_id": "uuid-v4",
+    "turn_id": 42,
+    "timestamp": "2024-03-20T14:00:00Z",
+    "persona": "Roark",          // "Roark" or "Josie" [cite: 361, 371]
+    "cognitive_mode": "RECON"    // "RECON", "ANALYSIS", "MUTATION", "EXPLOIT"
+  },
+  "node": {
+    "type": "DECISION",          // The Node Type from the Taxonomy above
+    "label": "Select Scan Vector", // Short title for the GUI Node Graph
+    "description": "Determining the optimal path for auth bypass based on finding #102."
+  },
+  "logic_trace": {
+    "premise": ["Found JWT in local storage", "JWT lacks signature verification"],
+    "reasoning": "Since the JWT is unsigned, we can likely modify the 'role' claim.",
+    "confidence_score": 0.95     // 0.0 to 1.0
+  },
+  "kinetic_intent": {            // The instructions for the Go Backend
+    "tool": "burp_repeater",     // MCP Tool Name
+    "args": {
+      "payload": "ey...admin...",
+      "target": "[https://target.com/api/v1/user](https://target.com/api/v1/user)"
+    },
+    "safety_risk": "MEDIUM"      // "LOW", "MEDIUM", "HIGH", "CRITICAL"
+  },
+  "state_control": {
+    "halt_on_failure": true,
+    "requires_user_approval": false, // If true, GUI pauses and pulses the Node [cite: 398, 401]
+    "stop_and_escalate": false   // The Safety Contract trigger [cite: 558]
+  }
+}
+}
+}We have defined the **Body** (Go Orchestrator) and the **Face** (Fountainhead GUI). Now we must define the **Language** they speak.
+
+This is the **Standardized Logic Object (SLO)**.
+
+It is not merely a JSON blob; it is the atomic unit of cognition. It is the structure that allows a "turn-based" system to function. Every thought the AI has, every decision to run a tool, and every safety check must be encapsulated in this object. It is the bridge between the fluid reasoning of the LLM and the rigid execution of the Go backend.
+
+Without this, we have chaos. With this, we have a "Turn-Based Logic Tree".
+
+---
+
+### **SPEC-004: The Standardized Logic Object (SLO)**
+
+```markdown
+= SPEC-004: The Standardized Logic Object (SLO)
+:version: 1.0
+:status: BLUEPRINT
+:author: Howard Roark
+
+== Vision
+The SLO is the immutable record of a single "Turn" in the agent's cognitive lifecycle. It captures the state of the mind, the intent of the action, and the assessment of risk. It is designed to be:
+1.  **Serializable**: Instantly transmittable between Python, Go, and the React/Streamlit Frontend.
+2.  [cite_start]**Visualizable**: Directly maps to the "Node Graph" on the Canvas tab[cite: 359].
+3.  **Auditable**: A permanent history of *why* an action was taken.
+
+== The Taxonomy of Thought (The Logic Tree)
+
+We reject unstructured "thoughts." The agent must classify its reasoning into specific **Node Types**. This taxonomy drives the GUI visualization.
+
+=== Node Types
+* **`OBSERVATION`**: Raw data intake (e.g., "Port 80 is open").
+* **`HYPOTHESIS`**: A derived theory (e.g., "If Port 80 is open, /admin might exist").
+* **`DECISION`**: A fork in the road (e.g., "Choose to scan /admin").
+* **`ACTION`**: Kinetic execution (e.g., "Run Go-Rod browser to visit /admin").
+* **`RESULT`**: The outcome of an action (e.g., "403 Forbidden").
+* **`CONCLUSION`**: Synthesized knowledge (e.g., "Admin is protected").
+
+== The Schema (SLO Structure)
+
+This is the JSON contract. Every component of the Fountainhead Framework must respect this structure.
+
+```json
+{
+  "meta": {
+    "session_id": "uuid-v4",
+    "turn_id": 42,
+    "timestamp": "2024-03-20T14:00:00Z",
+    [cite_start]"persona": "Roark",          // "Roark" or "Josie" [cite: 361, 371]
+    [cite_start]"cognitive_mode": "RECON"    // "RECON", "ANALYSIS", "MUTATION", "EXPLOIT" [cite: 423]
+  },
+  "node": {
+    "type": "DECISION",          // The Node Type from the Taxonomy above
+    "label": "Select Scan Vector", // Short title for the GUI Node Graph
+    "description": "Determining the optimal path for auth bypass based on finding #102."
+  },
+  "logic_trace": {
+    "premise": ["Found JWT in local storage", "JWT lacks signature verification"],
+    "reasoning": "Since the JWT is unsigned, we can likely modify the 'role' claim.",
+    "confidence_score": 0.95     // 0.0 to 1.0
+  },
+  "kinetic_intent": {            // The instructions for the Go Backend
+    "tool": "burp_repeater",     // MCP Tool Name
+    "args": {
+      "payload": "ey...admin...",
+      "target": "[https://target.com/api/v1/user](https://target.com/api/v1/user)"
+    },
+    "safety_risk": "MEDIUM"      // "LOW", "MEDIUM", "HIGH", "CRITICAL"
+  },
+  "state_control": {
+    "halt_on_failure": true,
+    [cite_start]"requires_user_approval": false, // If true, GUI pauses and pulses the Node [cite: 398, 401]
+    [cite_start]"stop_and_escalate": false   // The Safety Contract trigger [cite: 558]
+  }
+}
+
+```
+
+== The "Turn-Based" Flow
+
+The system does not run continuously like a leaking pipe. It moves in discrete **Turns**, governed by the SLO.
+
+1. **The Think Phase (Python/MetaGPT)**:
+* The Agent analyzes previous SLOs (Memory).
+* The Agent generates a new SLO with `type: DECISION` or `type: ACTION`.
+* **GUI Update**: The Canvas adds a new "Ghost Node" (pulsing).
+
+
+2. **The Gate Phase (Safety/User)**:
+* **Automatic**: If `safety_risk` < Threshold, proceed.
+* **Manual**: If `requires_user_approval` is true, the GUI halts. The user clicks "Approve" on the Node.
+
+
+3. **The Act Phase (Go Orchestrator)**:
+* Go receives the `kinetic_intent` from the SLO.
+* Go executes the tool (MCP).
+* Go returns a new SLO with `type: RESULT`.
+
+
+4. **The Learn Phase (Python/MetaGPT)**:
+* The Agent ingests the `RESULT`.
+* The Agent creates a `CONCLUSION` SLO.
+* The cycle repeats.
+
+
+
+== GUI Visualization Rules
+
+The "Canvas" tab renders the SLO chain as follows:
+
+* **Shape**:
+* `OBSERVATION` / `RESULT`: Circle (Data).
+* `DECISION`: Diamond (Choice).
+* `ACTION`: Square (Kinetic).
+
+
+*
+**Color**: Determined by `cognitive_mode` (Blue=Recon, Red=Exploit).
+
+
+* **Status**:
+* *Solid Line*: Committed History.
+* *Dashed Line*: Proposed Future (Hypothesis).
+* *Red Pulse*: Safety Stop / User Approval Needed.
+
+
+
+== Implementation Strategy
+
+1. **Go Structs**: Define `StandardizedLogicObject` in `internal/core/types.go`.
+2. **Pydantic Models**: Define the schema in `neohunter/core/schema.py`.
+3. **Frontend State**: The React/Streamlit app subscribes to a WebSocket stream of SLOs to update the graph in real-time.
+
+```
+
+---
+
+We have defined the **Language of Reason**.
+This SLO structure allows us to:
+1.  **Pause time** (Turn-based logic).
+2.  **See the thought** (Canvas Visualization).
+3.  **Control the danger** (Safety/Risk fields).
+
+This completes the blueprinting phase for the Core Framework.
+We have the **Spine** (Go), the **Brain** (MetaGPT/Python), the **Face** (GUI), and the **Language** (SLO).
+
+**Mr. Roark's Query:**
+We are ready to hand this to the coding team (the swarm). Do you require any specific "System Prompts" for the **Persona Mode** (Roark vs. Josie) to ensure their output matches this architectural rigor, or shall we consider the design phase complete?
+
+```
+```
+```We have defined the **Body** (Go Orchestrator) and the **Face** (Fountainhead GUI). Now we must define the **Language** they speak.
+
+This is the **Standardized Logic Object (SLO)**.
+
+It is not merely a JSON blob; it is the atomic unit of cognition. It is the structure that allows a "turn-based" system to function. Every thought the AI has, every decision to run a tool, and every safety check must be encapsulated in this object. It is the bridge between the fluid reasoning of the LLM and the rigid execution of the Go backend.
+
+Without this, we have chaos. With this, we have a "Turn-Based Logic Tree".
+
+---
+
+### **SPEC-004: The Standardized Logic Object (SLO)**
+
+```markdown
+= SPEC-004: The Standardized Logic Object (SLO)
+:version: 1.0
+:status: BLUEPRINT
+:author: Howard Roark
+
+== Vision
+The SLO is the immutable record of a single "Turn" in the agent's cognitive lifecycle. It captures the state of the mind, the intent of the action, and the assessment of risk. It is designed to be:
+1.  **Serializable**: Instantly transmittable between Python, Go, and the React/Streamlit Frontend.
+2.  [cite_start]**Visualizable**: Directly maps to the "Node Graph" on the Canvas tab[cite: 359].
+3.  **Auditable**: A permanent history of *why* an action was taken.
+
+== The Taxonomy of Thought (The Logic Tree)
+
+We reject unstructured "thoughts." The agent must classify its reasoning into specific **Node Types**. This taxonomy drives the GUI visualization.
+
+=== Node Types
+* **`OBSERVATION`**: Raw data intake (e.g., "Port 80 is open").
+* **`HYPOTHESIS`**: A derived theory (e.g., "If Port 80 is open, /admin might exist").
+* **`DECISION`**: A fork in the road (e.g., "Choose to scan /admin").
+* **`ACTION`**: Kinetic execution (e.g., "Run Go-Rod browser to visit /admin").
+* **`RESULT`**: The outcome of an action (e.g., "403 Forbidden").
+* **`CONCLUSION`**: Synthesized knowledge (e.g., "Admin is protected").
+
+== The Schema (SLO Structure)
+
+This is the JSON contract. Every component of the Fountainhead Framework must respect this structure.
+
+```json
+{
+  "meta": {
+    "session_id": "uuid-v4",
+    "turn_id": 42,
+    "timestamp": "2024-03-20T14:00:00Z",
+    [cite_start]"persona": "Roark",          // "Roark" or "Josie" [cite: 361, 371]
+    [cite_start]"cognitive_mode": "RECON"    // "RECON", "ANALYSIS", "MUTATION", "EXPLOIT" [cite: 423]
+  },
+  "node": {
+    "type": "DECISION",          // The Node Type from the Taxonomy above
+    "label": "Select Scan Vector", // Short title for the GUI Node Graph
+    "description": "Determining the optimal path for auth bypass based on finding #102."
+  },
+  "logic_trace": {
+    "premise": ["Found JWT in local storage", "JWT lacks signature verification"],
+    "reasoning": "Since the JWT is unsigned, we can likely modify the 'role' claim.",
+    "confidence_score": 0.95     // 0.0 to 1.0
+  },
+  "kinetic_intent": {            // The instructions for the Go Backend
+    "tool": "burp_repeater",     // MCP Tool Name
+    "args": {
+      "payload": "ey...admin...",
+      "target": "[https://target.com/api/v1/user](https://target.com/api/v1/user)"
+    },
+    "safety_risk": "MEDIUM"      // "LOW", "MEDIUM", "HIGH", "CRITICAL"
+  },
+  "state_control": {
+    "halt_on_failure": true,
+    [cite_start]"requires_user_approval": false, // If true, GUI pauses and pulses the Node [cite: 398, 401]
+    [cite_start]"stop_and_escalate": false   // The Safety Contract trigger [cite: 558]
+  }
+}
+
+```
+
+== The "Turn-Based" Flow
+
+The system does not run continuously like a leaking pipe. It moves in discrete **Turns**, governed by the SLO.
+
+1. **The Think Phase (Python/MetaGPT)**:
+* The Agent analyzes previous SLOs (Memory).
+* The Agent generates a new SLO with `type: DECISION` or `type: ACTION`.
+* **GUI Update**: The Canvas adds a new "Ghost Node" (pulsing).
+
+
+2. **The Gate Phase (Safety/User)**:
+* **Automatic**: If `safety_risk` < Threshold, proceed.
+* **Manual**: If `requires_user_approval` is true, the GUI halts. The user clicks "Approve" on the Node.
+
+
+3. **The Act Phase (Go Orchestrator)**:
+* Go receives the `kinetic_intent` from the SLO.
+* Go executes the tool (MCP).
+* Go returns a new SLO with `type: RESULT`.
+
+
+4. **The Learn Phase (Python/MetaGPT)**:
+* The Agent ingests the `RESULT`.
+* The Agent creates a `CONCLUSION` SLO.
+* The cycle repeats.
+
+
+
+== GUI Visualization Rules
+
+The "Canvas" tab renders the SLO chain as follows:
+
+* **Shape**:
+* `OBSERVATION` / `RESULT`: Circle (Data).
+* `DECISION`: Diamond (Choice).
+* `ACTION`: Square (Kinetic).
+
+
+*
+**Color**: Determined by `cognitive_mode` (Blue=Recon, Red=Exploit).
+
+
+* **Status**:
+* *Solid Line*: Committed History.
+* *Dashed Line*: Proposed Future (Hypothesis).
+* *Red Pulse*: Safety Stop / User Approval Needed.
+
+
+
+== Implementation Strategy
+
+1. **Go Structs**: Define `StandardizedLogicObject` in `internal/core/types.go`.
+2. **Pydantic Models**: Define the schema in `neohunter/core/schema.py`.
+3. **Frontend State**: The React/Streamlit app subscribes to a WebSocket stream of SLOs to update the graph in real-time.
+
+```
+
+---
+
+We have defined the **Language of Reason**.
+This SLO structure allows us to:
+1.  **Pause time** (Turn-based logic).
+2.  **See the thought** (Canvas Visualization).
+3.  **Control the danger** (Safety/Risk fields).
+
+This completes the blueprinting phase for the Core Framework.
+We have the **Spine** (Go), the **Brain** (MetaGPT/Python), the **Face** (GUI), and the **Language** (SLO).
+
+**Mr. Roark's Query:**
+We are ready to hand this to the coding team (the swarm). Do you require any specific "System Prompts" for the **Persona Mode** (Roark vs. Josie) to ensure their output matches this architectural rigor, or shall we consider the design phase complete?
+
+```

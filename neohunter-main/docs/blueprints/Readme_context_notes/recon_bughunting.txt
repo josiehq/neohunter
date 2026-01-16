@@ -1,0 +1,53 @@
+SEEDS
+ - Identify subdomains
+ - Find relevant acquisitions within scope, like crunchbase
+ - Search all ASNs on like Hurricane Electric for every acquisition with necessary name for display on user table
+ - Error-handling for accuracy and relevancy, proper parsing into table and amass function;
+ - user prompt after initial input, with add/remove table and basic hotkeys
+
+Use amass or another tool to get the seed range and expose all seed domain from ASN via https
+
+automate a command+flag to execute "amass intel --asn" on individual ASNs, multiple via comma selection (1, 6, 8, 10, 25, 34), or all asns -- and output the output into a json
+
+REVERSE WHOIS (whoxy-style tool, or curl function)
+
+ - Input is the same as SEEDS function
+ - Automate a search-and-resolve scrape that figures out which domains registered in the reverse WHOIS actually point back and are real domains
+
+ADD&ANALYTICS CODES (buildwith.com, 'relationship' tab)
+ - correlate them thru other sites, "getrelationship.py by Bug-Bounty-Toolz" with the a&a codes
+ - input is the same as before, output is the same json
+
+
+GOOGLE-FU
+ Grab TOS, Privacy Policy, and copyright text
+ - from main target to glean
+ - use google scraper for appropriate, well-crafted boolean dork search
+ - looking for subdomains, especially login pages
+
+SHODAN PARSER (optional)
+
+LINK AND JS DISCOVERY
+ - burpsuite for parsing out out-of-scope items
+ - crawl all domains (fastest, never stop because of error)
+ - Create resource pool (100)
+ - Error extension
+ - Use logger like Flow, parser like linkfinder, export them somewhere
+ - huntremix, burpbounty, software vulnerability scanner
+ - Link discovery and jsparsing can also be done with hakrawler or GoSpider
+ - spider what you find into more scope
+
+ SUBDOMAINIZER
+ - after subdomainizing the javascript files, use "amass enum"
+ - dump output into mindmap
+ - use subfinder
+ - automate all subdomain enumeration by creating clickable links
+
+ GITHUB DORKING
+ - Looking for potential leaks
+ - Same with bitbucket
+ - github-search by gwen001
+
+ HTTPROBE
+ - use "cat old_file | grep -v "Average" > new_file", and then cat it thru httprobe
+ - separate RAW and HTTPS

@@ -1,0 +1,69 @@
+# Bug Bounty Platform Definitions
+platforms:
+  hackerone:
+    name: "HackerOne"
+    url: "https://hackerone.com"
+    signup_url: "https://hackerone.com/users/sign_up"
+    login_url: "https://hackerone.com/users/sign_in"
+
+    selectors:
+      username_field: "input[name='user[email]']"
+      password_field: "input[name='user[password]']"
+      email_field: "input[name='user[email]']"
+      submit_button: "button[type='submit']"
+      program_list: ".program-card"
+      apply_button: ".join-program-button"
+
+    enabled: true
+    priority: 1
+
+  bugcrowd:
+    name: "Bugcrowd"
+    url: "https://bugcrowd.com"
+    signup_url: "https://bugcrowd.com/user/sign_up"
+    login_url: "https://bugcrowd.com/user/sign_in"
+
+    selectors:
+      username_field: "#email"
+      password_field: "#password"
+      email_field: "#email"
+      submit_button: "button[type='submit']"
+      program_list: ".bounty-card"
+      apply_button: ".apply-button"
+
+    enabled: true
+    priority: 2
+
+  intigriti:
+    name: "Intigriti"
+    url: "https://intigriti.com"
+    signup_url: "https://login.intigriti.com/account/register"
+    login_url: "https://login.intigriti.com/account/login"
+
+    selectors:
+      username_field: "#Email"
+      password_field: "#Password"
+      email_field: "#Email"
+      submit_button: "button[type='submit']"
+      program_list: ".program-item"
+      apply_button: ".btn-apply"
+
+    enabled: true
+    priority: 3
+
+  yeswehack:
+    name: "YesWeHack"
+    url: "https://yeswehack.com"
+    signup_url: "https://yeswehack.com/register"
+    login_url: "https://yeswehack.com/login"
+
+    selectors:
+      username_field: "#id_username"
+      password_field: "#id_password"
+      email_field: "#id_email"
+      submit_button: "button.btn-primary"
+      program_list: ".program-card"
+      apply_button: ".join-button"
+
+    enabled: false
+    priority: 4

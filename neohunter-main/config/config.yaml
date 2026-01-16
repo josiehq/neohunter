@@ -1,0 +1,153 @@
+# NeoHunter Configuration
+version: "1.0.0"
+
+# System settings
+system:
+  log_level: "info"
+  data_dir: "./data"
+  artifacts_dir: "./artifacts"
+  temp_dir: "./tmp"
+
+# API Server
+api:
+  port: 8080
+  host: "0.0.0.0"
+  enable_cors: true
+  request_timeout: 300 # seconds
+  max_request_size: 10485760 # 10MB
+
+# LLM Providers
+llm:
+  default_provider: "anthropic"
+  strategy: "hybrid" # single, hybrid, fallback
+
+  providers:
+    anthropic:
+      api_key: "${ANTHROPIC_API_KEY}"
+      default_model: "claude-sonnet-4-20250514"
+      max_tokens: 4000
+      temperature: 0.3
+      timeout: 120
+
+    openai:
+      api_key: "${OPENAI_API_KEY}"
+      default_model: "gpt-4-turbo-preview"
+      max_tokens: 4000
+      temperature: 0.3
+      timeout: 120
+
+    ollama:
+      base_url: "http://localhost:11434"
+      default_model: "llama3.1:70b"
+      max_tokens: 4000
+      temperature: 0.3
+      timeout: 300
+
+  # Route cognitive modes to specific providers
+  routing:
+    SURFACE_ENUMERATION: "anthropic"
+    ASSUMPTION_EXTRACTION: "anthropic"
+    INVARIANT_FORMALIZATION: "anthropic"
+    RESPONSE_SEMANTICS: "anthropic"
+    CONVERSATIONAL_ASSISTANT: "anthropic"
+
+# MCP Tools
+mcp:
+  browser:
+    enabled: true
+    server_url: "http://localhost:3000"
+    timeout: 120
+
+  ghidra:
+    enabled: true
+    server_url: "http://localhost:9000"
+    timeout: 300
+
+  burp:
+    enabled: false
+    server_url: "http://localhost:8080"
+    timeout: 60
+
+# Safety Configuration
+safety:
+  # Scope restrictions
+  allowed_scopes:
+    - "localhost"
+    - "127.0.0.1"
+    - "*.local"
+    - "*.test"
+    - "*.example.com"
+
+  blocked_scopes:
+    - "*.gov"
+    - "*.mil"
+    - "*.edu"
+    - "*.bank"
+    - "*.healthcare"
+
+  # Rate limiting
+  max_requests_per_minute: 60
+  max_concurrent_sessions: 5
+
+  # Destructive testing
+  allow_destructive: false
+  require_confirmation: true
+
+  # Audit logging
+  audit_log_path: "./logs/audit.log"
+  log_all_requests: true
+
+# JobHunter Configuration
+jobhunter:
+  enabled: false # Set to true to enable
+  check_interval_hours: 2
+  max_applications_per_day: 10
+
+  platforms:
+    - name: "HackerOne"
+      url: "https://hackerone.com"
+      login_url: "https://hackerone.com/users/sign_in"
+      enabled: true
+
+    - name: "Bugcrowd"
+      url: "https://bugcrowd.com"
+      login_url: "https://bugcrowd.com/user/sign_in"
+      enabled: true
+
+    - name: "Intigriti"
+      url: "https://intigriti.com"
+      login_url: "https://login.intigriti.com"
+      enabled: true
+
+    - name: "YesWeHack"
+      url: "https://yeswehack.com"
+      login_url: "https://yeswehack.com/login"
+      enabled: false
+
+  profile:
+    username: "${HUNTER_USERNAME}"
+    email: "${HUNTER_EMAIL}"
+    password: "${HUNTER_PASSWORD}"
+    skills:
+      - "web"
+      - "api"
+      - "mobile"
+    experience: "intermediate"
+    preferred_tags:
+      - "web"
+      - "api"
+      - "javascript"
+
+# Storage
+storage:
+  type: "filesystem" # filesystem, postgresql, mongodb
+  retention_days: 30
+  auto_backup: true
+  backup_interval_hours: 24
+
+# Performance
+performance:
+  max_goroutines: 100
+  worker_pool_size: 10
+  artifact_cache_size: 1000
+  enable_profiling: false

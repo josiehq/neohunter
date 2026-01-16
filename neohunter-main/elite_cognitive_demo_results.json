@@ -1,0 +1,127 @@
+{
+  "session_id": "elite_demo_session",
+  "target": "https://complex-fintech-app.example.com",
+  "total_turns": 10,
+  "cognitive_modes_used": [
+    "SURFACE_ENUMERATION",
+    "BOUNDARY_IDENTIFICATION",
+    "RACE_CONDITION_DETECTION",
+    "TRANSITION_GRAPH_ANALYSIS",
+    "MULTI_STAKEHOLDER_ATTACK_MODELING",
+    "SUPPLY_CHAIN_ATTACK_ANALYSIS",
+    "PROTOCOL_STATE_MACHINE_EXPLOITATION",
+    "COGNITIVE_LOAD_OPTIMIZATION",
+    "ELITE_STRATEGY_SYNTHESIS",
+    "ELITE_HUNTER_PATTERN_LEARNING"
+  ],
+  "elite_performance_metrics": {
+    "cognitive_mode_diversity": 0.10526315789473684,
+    "new_cognitive_modes": 10,
+    "legacy_modes": 0,
+    "temporal_reasoning_depth": 1,
+    "state_analysis_depth": 2,
+    "adversarial_sophistication": 2,
+    "meta_cognitive_awareness": 3,
+    "elite_score": 0.8
+  },
+  "analysis_results": {
+    "elite_metrics": {
+      "cognitive_coverage": 0.10526315789473684,
+      "reasoning_continuity": 0.0,
+      "evidence_quality": 0.0,
+      "temporal_analysis_depth": 0.1,
+      "state_machine_coverage": 0.2,
+      "adversarial_sophistication": 0.2,
+      "meta_cognitive_awareness": 0.3
+    },
+    "performance_assessment": {
+      "elite_score": 0.13131578947368422,
+      "performance_tier": "DEVELOPING",
+      "description": "Early stage cognitive development",
+      "strengths": [
+        "Good meta-cognitive awareness"
+      ],
+      "improvement_areas": [
+        "Increase cognitive mode diversity",
+        "Improve reasoning flow continuity",
+        "Enhance temporal reasoning depth",
+        "Deepen state machine analysis",
+        "Advance adversarial reasoning skills"
+      ]
+    },
+    "cognitive_flow": {
+      "mode_usage": {
+        "SURFACE_ENUMERATION": 1,
+        "BOUNDARY_IDENTIFICATION": 1,
+        "RACE_CONDITION_DETECTION": 1,
+        "TRANSITION_GRAPH_ANALYSIS": 1,
+        "MULTI_STAKEHOLDER_ATTACK_MODELING": 1,
+        "SUPPLY_CHAIN_ATTACK_ANALYSIS": 1,
+        "PROTOCOL_STATE_MACHINE_EXPLOITATION": 1,
+        "COGNITIVE_LOAD_OPTIMIZATION": 1,
+        "ELITE_STRATEGY_SYNTHESIS": 1,
+        "ELITE_HUNTER_PATTERN_LEARNING": 1
+      },
+      "mode_transitions": [
+        {
+          "from": "SURFACE_ENUMERATION",
+          "to": "BOUNDARY_IDENTIFICATION",
+          "turn": 2,
+          "justified": true
+        },
+        {
+          "from": "BOUNDARY_IDENTIFICATION",
+          "to": "RACE_CONDITION_DETECTION",
+          "turn": 3,
+          "justified": true
+        },
+        {
+          "from": "RACE_CONDITION_DETECTION",
+          "to": "TRANSITION_GRAPH_ANALYSIS",
+          "turn": 4,
+          "justified": true
+        },
+        {
+          "from": "TRANSITION_GRAPH_ANALYSIS",
+          "to": "MULTI_STAKEHOLDER_ATTACK_MODELING",
+          "turn": 5,
+          "justified": true
+        },
+        {
+          "from": "MULTI_STAKEHOLDER_ATTACK_MODELING",
+          "to": "SUPPLY_CHAIN_ATTACK_ANALYSIS",
+          "turn": 6,
+          "justified": true
+        },
+        {
+          "from": "SUPPLY_CHAIN_ATTACK_ANALYSIS",
+          "to": "PROTOCOL_STATE_MACHINE_EXPLOITATION",
+          "turn": 7,
+          "justified": true
+        },
+        {
+          "from": "PROTOCOL_STATE_MACHINE_EXPLOITATION",
+          "to": "COGNITIVE_LOAD_OPTIMIZATION",
+          "turn": 8,
+          "justified": true
+        },
+        {
+          "from": "COGNITIVE_LOAD_OPTIMIZATION",
+          "to": "ELITE_STRATEGY_SYNTHESIS",
+          "turn": 9,
+          "justified": true
+        },
+        {
+          "from": "ELITE_STRATEGY_SYNTHESIS",
+          "to": "ELITE_HUNTER_PATTERN_LEARNING",
+          "turn": 10,
+          "justified": true
+        }
+      ],
+      "total_turns": 10,
+      "unique_modes": 10,
+      "transition_justification_rate": 1.0
+    }
+  },
+  "timestamp": "2025-12-29T17:56:03.489312"
+}
